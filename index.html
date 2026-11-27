@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Prema H N, Artificial Intelligence and Data Science student.">
+  <title>Prema H N | Portfolio</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #172033;
+      --muted: #64708a;
+      --primary: #6657d9;
+      --primary-dark: #4d40b6;
+      --accent: #e9e6ff;
+      --border: #e6e9f2;
+      --shadow: 0 14px 40px rgba(29, 35, 65, .08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      min-height: 70px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .brand { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { color: var(--muted); font-size: .94rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--primary); }
+    .menu-btn {
+      display: none; border: 0; background: var(--accent); color: var(--primary);
+      border-radius: 9px; padding: 8px 12px; font-size: 1.2rem; cursor: pointer;
+    }
+    .hero { padding: 88px 0 76px; }
+    .hero-card {
+      background: linear-gradient(125deg, #211b55, #5145b8 65%, #8276ed);
+      color: white; border-radius: 28px; padding: clamp(30px, 6vw, 68px);
+      display: grid; grid-template-columns: 1.5fr .8fr; align-items: center; gap: 35px;
+      box-shadow: var(--shadow); overflow: hidden; position: relative;
+    }
+    .eyebrow {
+      display: inline-block; color: #e5e1ff; background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.2); padding: 7px 13px;
+      border-radius: 30px; font-size: .82rem; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.08; margin-bottom: 16px; }
+    .hero p { color: #eeecff; max-width: 620px; font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-block; border-radius: 10px; padding: 12px 19px;
+      font-weight: 700; transition: .2s ease; border: 1px solid transparent;
+    }
+    .btn-light { background: white; color: var(--primary-dark); }
+    .btn-outline { border-color: rgba(255,255,255,.55); color: white; }
+    .btn:hover { transform: translateY(-2px); }
+    .hero-mark {
+      width: min(240px, 100%); aspect-ratio: 1; margin: auto;
+      border: 2px solid rgba(255,255,255,.35); border-radius: 50%;
+      display: grid; place-items: center; background: rgba(255,255,255,.1);
+      font-size: clamp(3.5rem, 8vw, 6rem); font-weight: 800;
+      box-shadow: 0 0 0 18px rgba(255,255,255,.06), 0 0 0 38px rgba(255,255,255,.035);
+    }
+    section { padding: 34px 0 54px; }
+    .section-heading { margin-bottom: 24px; }
+    .section-heading span { color: var(--primary); font-size: .8rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); margin-top: 5px; }
+    .section-intro { color: var(--muted); max-width: 720px; margin-top: 8px; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 25px; box-shadow: var(--shadow);
+    }
+    .card p { color: var(--muted); }
+    .details { display: grid; gap: 14px; }
+    .detail { display: flex; justify-content: space-between; gap: 15px; border-bottom: 1px solid var(--border); padding-bottom: 11px; }
+    .detail:last-child { border: 0; padding-bottom: 0; }
+    .detail strong { font-size: .9rem; }
+    .detail span { color: var(--muted); text-align: right; overflow-wrap: anywhere; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .skill {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 19px; font-weight: 700; box-shadow: var(--shadow);
+    }
+    .skill small { display: block; color: var(--muted); font-weight: 400; margin-top: 5px; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project-tag {
+      display: inline-block; background: var(--accent); color: var(--primary-dark);
+      border-radius: 20px; padding: 5px 10px; font-size: .78rem; font-weight: 700; margin-bottom: 12px;
+    }
+    .project-card h3 { margin-bottom: 8px; }
+    .project-card p { margin-bottom: 13px; }
+    .project-card ul { padding-left: 19px; color: var(--muted); }
+    .education-list { display: grid; gap: 15px; }
+    .education-item { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+    .education-item h3 { font-size: 1.05rem; }
+    .education-item p { color: var(--muted); }
+    .score { color: var(--primary); font-weight: 800; white-space: nowrap; }
+    .contact-card {
+      background: #211b55; color: white; border-radius: 22px; padding: 34px;
+      display: flex; align-items: center; justify-content: space-between; gap: 25px;
+    }
+    .contact-card p { color: #d9d5ff; margin-top: 7px; }
+    .contact-links { display: grid; gap: 9px; }
+    .contact-links a { color: white; overflow-wrap: anywhere; }
+    .contact-links a:hover { text-decoration: underline; }
+    footer { text-align: center; color: var(--muted); padding: 28px 0 35px; font-size: .9rem; }
+    @media (max-width: 760px) {
+      .hero { padding: 42px 0; }
+      .hero-card, .about-grid { grid-template-columns: 1fr; }
+      .hero-mark { width: 150px; grid-row: 1; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-grid { grid-template-columns: 1fr; }
+      .contact-card { align-items: flex-start; flex-direction: column; }
+      .menu-btn { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 70px; left: 0; right: 0;
+        background: white; padding: 18px 5%; border-bottom: 1px solid var(--border);
+        flex-direction: column; align-items: flex-start; gap: 14px;
+      }
+      .nav-links.open { display: flex; }
+    }
+    @media (max-width: 420px) {
+      .skills-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .skill { padding: 14px; }
+      .detail { flex-direction: column; gap: 2px; }
+      .detail span { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home">PREMA H N</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <span class="eyebrow">AI &amp; Data Science Student</span>
+            <h1>Hello, I'm<br>Prema H N.</h1>
+            <p>
+              I am an Artificial Intelligence and Data Science student at Rajeev Institute
+              of Technology, Hassan. I enjoy learning new technologies, solving problems,
+              and building useful projects.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-light" href="#projects">View My Projects</a>
+              <a class="btn btn-outline" href="#contact">Contact Me</a>
+            </div>
+          </div>
+          <div class="hero-mark" aria-label="Prema initials">PH</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span>Get to know me</span>
+          <h2>About Me</h2>
+        </div>
+        <div class="about-grid">
+          <div class="card">
+            <p>
+              I am pursuing engineering in Artificial Intelligence and Data Science.
+              I am interested in programming, emerging technologies, and practical
+              problem-solving. I believe in continuous learning, teamwork, and improving
+              my skills through hands-on experience. My goal is to use technology to
+              create solutions that are helpful in everyday life.
+            </p>
+          </div>
+          <div class="card details">
+            <div class="detail"><strong>Name</strong><span>Prema H N</span></div>
+            <div class="detail"><strong>College</strong><span>Rajeev Institute of Technology, Hassan</span></div>
+            <div class="detail"><strong>Branch</strong><span>Artificial Intelligence and Data Science</span></div>
+            <div class="detail"><strong>Location</strong><span>Hassan, Karnataka</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <span>What I am learning</span>
+          <h2>Skills &amp; Interests</h2>
+          <p class="section-intro">A growing set of technical skills and areas I enjoy exploring.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill">Python<small>Programming</small></div>
+          <div class="skill">C Programming<small>Programming fundamentals</small></div>
+          <div class="skill">HTML, CSS &amp; JavaScript<small>Web development</small></div>
+          <div class="skill">Problem Solving<small>Logical thinking</small></div>
+          <div class="skill">Artificial Intelligence<small>Area of study</small></div>
+          <div class="skill">Data Science<small>Area of study</small></div>
+          <div class="skill">Communication<small>Teamwork and speaking</small></div>
+          <div class="skill">Dance<small>Personal interest</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <span>Things I have worked on</span>
+          <h2>Projects</h2>
+          <p class="section-intro">Academic and learning projects that connect technology with real-world needs.</p>
+        </div>
+        <div class="project-grid">
+          <article class="card project-card">
+            <span class="project-tag">IoT • Arduino</span>
+            <h3>IoT-Based Smart Parking System</h3>
+            <p>
+              An academic project concept designed to make parking-space monitoring
+              easier using sensors and a microcontroller.
+            </p>
+            <ul>
+              <li>Detects whether parking spaces are occupied.</li>
+              <li>Uses sensor inputs to support space monitoring.</li>
+              <li>Explores how IoT can improve parking management.</li>
+            </ul>
+          </article>
+          <article class="card project-card">
+            <span class="project-tag">Sustainability</span>
+            <h3>Rainwater Harvesting</h3>
+            <p>
+              A learning project focused on collecting and filtering rainwater
+              to support water conservation.
+            </p>
+            <ul>
+              <li>Studies rainwater collection methods.</li>
+              <li>Explores natural filtration concepts.</li>
+              <li>Highlights water conservation and maintenance.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-heading">
+          <span>My academic journey</span>
+          <h2>Education</h2>
+        </div>
+        <div class="card education-list">
+          <div class="education-item">
+            <div>
+              <h3>Bachelor of Engineering</h3>
+              <p>Artificial Intelligence and Data Science<br>Rajeev Institute of Technology, Hassan</p>
+            </div>
+            <div class="score">Pursuing</div>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--border)">
+          <div class="education-item">
+            <div>
+              <h3>Class 12 / PUC</h3>
+              <p>Higher Secondary Education</p>
+            </div>
+            <div class="score">74%</div>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--border)">
+          <div class="education-item">
+            <div>
+              <h3>SSLC / Class 10</h3>
+              <p>Secondary School Education</p>
+            </div>
+            <div class="score">93.92%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <span class="eyebrow">Let's connect</span>
+            <h2>Contact Me</h2>
+            <p>Thank you for visiting my portfolio. Feel free to get in touch.</p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:prekshahnagesh15@gmail.com">✉ prekshahnagesh15@gmail.com</a>
+            <a href="tel:+91831749399">☎ +91 8317497399</a>
+            <span>⌖ Hassan, Karnataka, India</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Prema H N. Made with HTML, CSS &amp; JavaScript.</div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
